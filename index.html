@@ -17,11 +17,8 @@
     --body: #64748d;
     --border: #e5edf5;
     --brand-dark: #1c1e54;
-    --ruby: #ea2261;
-    --magenta: #f96bee;
     --shadow-blue: rgba(50,50,93,0.25);
     --shadow-black: rgba(0,0,0,0.1);
-    --shadow-ambient: rgba(23,23,23,0.08);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -34,36 +31,9 @@
   }
   .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-  /* Navigation — Stripe style */
-  nav {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(255,255,255,0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-  nav .container {
-    display: flex; align-items: center; justify-content: space-between;
-    height: 64px;
-  }
-  .logo { font-weight: 600; font-size: 16px; color: var(--navy); text-decoration: none; }
-  .logo span { color: var(--purple); }
-  .nav-links { display: flex; gap: 28px; align-items: center; }
-  .nav-links a {
-    font-size: 14px; font-weight: 400; color: var(--navy);
-    text-decoration: none; transition: color 0.15s;
-  }
-  .nav-links a:hover { color: var(--purple); }
-  .nav-cta {
-    background: var(--purple); color: #fff !important;
-    padding: 8px 16px; border-radius: 4px; font-weight: 400 !important;
-    transition: background 0.15s;
-  }
-  .nav-cta:hover { background: var(--purple-hover); }
-  .menu-btn { display: none; background: none; border: none; font-size: 22px; cursor: pointer; color: var(--navy); }
-
   /* Hero — Stripe weight-300 whisper authority */
   .hero {
-    padding: 96px 0 72px;
+    padding: 120px 0 72px;
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -82,24 +52,8 @@
   }
   .hero .subtitle {
     font-size: 18px; font-weight: 300; line-height: 1.4;
-    color: var(--body); max-width: 640px; margin: 0 auto 40px;
+    color: var(--body); max-width: 640px; margin: 0 auto;
   }
-  .hero-buttons { display: flex; gap: 16px; justify-content: center; position: relative; }
-  .btn-primary {
-    background: var(--purple); color: #fff;
-    padding: 10px 20px; border-radius: 4px;
-    font-size: 16px; font-weight: 400; text-decoration: none;
-    transition: background 0.15s;
-  }
-  .btn-primary:hover { background: var(--purple-hover); }
-  .btn-ghost {
-    background: transparent; color: var(--purple);
-    padding: 10px 20px; border-radius: 4px;
-    font-size: 16px; font-weight: 400; text-decoration: none;
-    border: 1px solid var(--purple-light);
-    transition: background 0.15s;
-  }
-  .btn-ghost:hover { background: rgba(83,58,253,0.05); }
 
   /* Sections */
   section { padding: 72px 0; }
@@ -117,13 +71,7 @@
     background: #fff; border: 1px solid var(--border); border-radius: 6px;
     padding: 28px 24px;
     box-shadow: var(--shadow-blue) 0px 30px 45px -30px, var(--shadow-black) 0px 18px 36px -18px;
-    transition: transform 0.2s, box-shadow 0.2s;
   }
-  .card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-blue) 0px 36px 54px -30px, var(--shadow-black) 0px 22px 44px -18px;
-  }
-  .card .icon { font-size: 24px; margin-bottom: 16px; display: block; }
   .card h3 {
     font-size: 22px; font-weight: 300; line-height: 1.1;
     letter-spacing: -0.22px; color: var(--navy); margin-bottom: 12px;
@@ -148,7 +96,7 @@
     padding: 8px 16px;
     color: #fff; font-weight: 300; font-size: 15px;
   }
-  .flow .arrow { color: var(--magenta); font-size: 20px; margin: 0 4px; font-weight: 300; }
+  .flow .arrow { color: var(--magenta, #f96bee); font-size: 20px; margin: 0 4px; font-weight: 300; }
   .dark-head { color: #fff; }
   .dark-desc { color: rgba(255,255,255,0.7); }
   .dark-label { color: rgba(255,255,255,0.5); font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
@@ -163,9 +111,7 @@
     border: 1px solid var(--border);
     border-radius: 4px;
     padding: 2px 12px;
-    transition: border-color 0.15s, color 0.15s;
   }
-  .skill:hover { border-color: var(--purple); color: var(--purple); }
 
   /* Why me — two col */
   .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
@@ -176,10 +122,8 @@
 
   /* Footer */
   footer { background: var(--brand-dark); padding: 48px 0 40px; }
-  footer .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  footer .container { text-align: center; }
   footer p { color: rgba(255,255,255,0.7); font-weight: 300; font-size: 14px; }
-  footer .footer-link { color: #fff; text-decoration: none; font-weight: 400; font-size: 14px; }
-  footer .footer-link:hover { color: var(--purple-light); }
 
   /* Responsive */
   @media (max-width: 1024px) {
@@ -188,28 +132,12 @@
   @media (max-width: 640px) {
     .hero h1 { font-size: 36px; letter-spacing: -0.9px; }
     .cards, .why-grid { grid-template-columns: 1fr; }
-    .nav-links { display: none; }
-    .menu-btn { display: block; }
     section { padding: 48px 0; }
-    .hero { padding: 64px 0 48px; }
+    .hero { padding: 80px 0 48px; }
   }
 </style>
 </head>
 <body>
-
-<nav>
-  <div class="container">
-    <a class="logo" href="#">Ting<span>·</span>AI 自動化</a>
-    <div class="nav-links">
-      <a href="#about">關於</a>
-      <a href="#services">服務</a>
-      <a href="#flow">流程</a>
-      <a href="#why">為什麼選我</a>
-      <a class="nav-cta" href="#contact">聯絡我</a>
-    </div>
-    <button class="menu-btn" aria-label="menu">☰</button>
-  </div>
-</nav>
 
 <header class="hero">
   <div class="container">
@@ -218,16 +146,12 @@
       我長期使用 Gemini、hermes agent 等 AI 與 Agentic AI 工具，
       實際串接過 Google 生態系自動化流程，協助你把 AI 真正導入日常工作。
     </p>
-    <div class="hero-buttons">
-      <a class="btn-primary" href="#contact">開始合作</a>
-      <a class="btn-ghost" href="#services">了解服務</a>
-    </div>
   </div>
 </header>
 
 <section id="about">
   <div class="container">
-    <div class="dark-label">About</div>
+    <div class="dark-label" style="color:var(--label)">About</div>
     <h2 class="section-head">不是理論派，是動手做過的人</h2>
     <p class="section-desc">
       在 Google 生態系實作過 NotebookLM 學習流程、Sheets / Apps Script / Calendar
@@ -256,17 +180,14 @@
     <p class="section-desc dark-desc">每一項都可以單獨進行，也可以整合成一套完整的 AI 導入方案。</p>
     <div class="cards">
       <div class="card">
-        <span class="icon">✦</span>
         <h3>AI 指令教學</h3>
         <p>小班制、手把手。從模糊描述到精準指令，讓 AI 一次聽懂、生成理想作品。以你的實際題材演練，課後能自己上手。</p>
       </div>
       <div class="card">
-        <span class="icon">⇄</span>
         <h3>課程資訊自動化</h3>
         <p>試算表 → Airtable 同步、Airtable → Softr 報名頁面、試算表 → Calendar 場地借用。只需維護一次，全流程更新。</p>
       </div>
       <div class="card">
-        <span class="icon">⚙</span>
         <h3>Agentic AI 導入</h3>
         <p>協助導入 hermes agent 這類 Agentic AI 自動化工作流，讓 AI 主動完成多步驟作業，取代重複性人工流程。</p>
       </div>
@@ -276,21 +197,21 @@
 
 <section id="flow">
   <div class="container">
-    <div class="dark-label">Automation</div>
+    <div class="dark-label" style="color:var(--label)">Automation</div>
     <h2 class="section-head">課程資訊自動化流程</h2>
     <p class="section-desc">一套流程，把課程管理從「人工 key 資料」變成「自動更新」。</p>
     <div class="flow-wrap">
       <div class="flow">
-        <span class="step">📊 Google 試算表</span>
+        <span class="step">Google 試算表</span>
         <span class="arrow">→</span>
-        <span class="step">🗄️ Airtable 資料庫</span>
+        <span class="step">Airtable 資料庫</span>
         <span class="arrow">→</span>
-        <span class="step">🌐 Softr 報名網頁</span>
+        <span class="step">Softr 報名網頁</span>
       </div>
       <div class="flow">
-        <span class="step">📊 Google 試算表</span>
+        <span class="step">Google 試算表</span>
         <span class="arrow">→</span>
-        <span class="step">📅 Google Calendar 場地借用</span>
+        <span class="step">Google Calendar 場地借用</span>
       </div>
     </div>
   </div>
@@ -317,10 +238,9 @@
   </div>
 </section>
 
-<footer id="contact">
+<footer>
   <div class="container">
     <p>AI 教學・自動化整合・Agentic AI 導入</p>
-    <a class="footer-link" href="#">歡迎來訊討論你的需求，期待合作</a>
   </div>
 </footer>
 
