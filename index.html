@@ -3,186 +3,325 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ting 的 AI 自動化作品集 — 教學與流程整合</title>
+<title>AI 教學與自動化整合 — Ting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600&family=Source+Code+Pro:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --primary: #1a73e8;
-    --dark: #202124;
-    --bg: #f8f9fa;
-    --card: #ffffff;
+    --purple: #533afd;
+    --purple-hover: #4434d4;
+    --purple-light: #b9b9f9;
+    --navy: #061b31;
+    --label: #273951;
+    --body: #64748d;
+    --border: #e5edf5;
+    --brand-dark: #1c1e54;
+    --ruby: #ea2261;
+    --magenta: #f96bee;
+    --shadow-blue: rgba(50,50,93,0.25);
+    --shadow-black: rgba(0,0,0,0.1);
+    --shadow-ambient: rgba(23,23,23,0.08);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    font-family: "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
-    background: var(--bg);
-    color: var(--dark);
-    line-height: 1.7;
+    font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-feature-settings: "ss01";
+    color: var(--navy);
+    background: #ffffff;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
   }
-  header {
-    background: linear-gradient(135deg, #1a73e8, #0d47a1);
-    color: #fff;
-    padding: 60px 20px;
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* Navigation — Stripe style */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .container {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .logo { font-weight: 600; font-size: 16px; color: var(--navy); text-decoration: none; }
+  .logo span { color: var(--purple); }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    font-size: 14px; font-weight: 400; color: var(--navy);
+    text-decoration: none; transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--purple); }
+  .nav-cta {
+    background: var(--purple); color: #fff !important;
+    padding: 8px 16px; border-radius: 4px; font-weight: 400 !important;
+    transition: background 0.15s;
+  }
+  .nav-cta:hover { background: var(--purple-hover); }
+  .menu-btn { display: none; background: none; border: none; font-size: 22px; cursor: pointer; color: var(--navy); }
+
+  /* Hero — Stripe weight-300 whisper authority */
+  .hero {
+    padding: 96px 0 72px;
     text-align: center;
+    position: relative;
+    overflow: hidden;
   }
-  header h1 { font-size: 2.2em; margin-bottom: 10px; }
-  header p { font-size: 1.15em; opacity: 0.95; }
-  .container { max-width: 960px; margin: 0 auto; padding: 40px 20px; }
-  .section-title {
-    font-size: 1.6em;
-    color: var(--primary);
-    margin: 40px 0 20px;
-    padding-bottom: 8px;
-    border-bottom: 3px solid var(--primary);
+  .hero::before {
+    content: '';
+    position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
+    width: 720px; height: 480px;
+    background: radial-gradient(ellipse at center, rgba(234,34,97,0.08) 0%, rgba(249,107,238,0.05) 40%, transparent 70%);
+    pointer-events: none;
   }
-  .card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-    margin-top: 20px;
+  .hero h1 {
+    font-size: 56px; font-weight: 300; line-height: 1.03;
+    letter-spacing: -1.4px; color: var(--navy);
+    margin-bottom: 24px; position: relative;
   }
+  .hero .subtitle {
+    font-size: 18px; font-weight: 300; line-height: 1.4;
+    color: var(--body); max-width: 640px; margin: 0 auto 40px;
+  }
+  .hero-buttons { display: flex; gap: 16px; justify-content: center; position: relative; }
+  .btn-primary {
+    background: var(--purple); color: #fff;
+    padding: 10px 20px; border-radius: 4px;
+    font-size: 16px; font-weight: 400; text-decoration: none;
+    transition: background 0.15s;
+  }
+  .btn-primary:hover { background: var(--purple-hover); }
+  .btn-ghost {
+    background: transparent; color: var(--purple);
+    padding: 10px 20px; border-radius: 4px;
+    font-size: 16px; font-weight: 400; text-decoration: none;
+    border: 1px solid var(--purple-light);
+    transition: background 0.15s;
+  }
+  .btn-ghost:hover { background: rgba(83,58,253,0.05); }
+
+  /* Sections */
+  section { padding: 72px 0; }
+  section.alt { background: var(--brand-dark); }
+  .section-head {
+    font-size: 32px; font-weight: 300; line-height: 1.1;
+    letter-spacing: -0.64px; color: var(--navy);
+    margin-bottom: 16px;
+  }
+  .section-desc { font-size: 16px; font-weight: 300; color: var(--body); max-width: 560px; }
+
+  /* Feature cards — Stripe shadow system */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
   .card {
-    background: var(--card);
-    border-radius: 12px;
-    padding: 24px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    border-top: 4px solid var(--primary);
+    background: #fff; border: 1px solid var(--border); border-radius: 6px;
+    padding: 28px 24px;
+    box-shadow: var(--shadow-blue) 0px 30px 45px -30px, var(--shadow-black) 0px 18px 36px -18px;
+    transition: transform 0.2s, box-shadow 0.2s;
   }
-  .card h3 { margin-bottom: 10px; color: var(--primary); }
-  .card ul { padding-left: 20px; }
-  .card li { margin-bottom: 6px; }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-blue) 0px 36px 54px -30px, var(--shadow-black) 0px 22px 44px -18px;
+  }
+  .card .icon { font-size: 24px; margin-bottom: 16px; display: block; }
+  .card h3 {
+    font-size: 22px; font-weight: 300; line-height: 1.1;
+    letter-spacing: -0.22px; color: var(--navy); margin-bottom: 12px;
+  }
+  .card p { font-size: 16px; font-weight: 300; color: var(--body); line-height: 1.4; }
+
+  /* Flow diagram — dark brand section */
+  .flow-wrap { margin-top: 48px; display: grid; grid-template-columns: 1fr; gap: 20px; }
   .flow {
-    background: #e8f0fe;
-    border-radius: 12px;
-    padding: 24px;
-    margin-top: 20px;
-    text-align: center;
-    font-size: 1.05em;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    padding: 28px 24px;
+    display: flex; align-items: center; justify-content: center;
+    flex-wrap: wrap; gap: 8px;
   }
   .flow .step {
-    display: inline-block;
-    background: #fff;
-    border: 2px solid var(--primary);
-    border-radius: 8px;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
     padding: 8px 16px;
-    margin: 6px;
-    font-weight: 600;
+    color: #fff; font-weight: 300; font-size: 15px;
   }
-  .flow .arrow { color: var(--primary); font-size: 1.4em; margin: 0 4px; }
-  .skill-tags { margin-top: 20px; }
-  .tag {
-    display: inline-block;
-    background: #1a73e8;
-    color: #fff;
-    border-radius: 20px;
-    padding: 4px 14px;
-    margin: 4px;
-    font-size: 0.9em;
+  .flow .arrow { color: var(--magenta); font-size: 20px; margin: 0 4px; font-weight: 300; }
+  .dark-head { color: #fff; }
+  .dark-desc { color: rgba(255,255,255,0.7); }
+  .dark-label { color: rgba(255,255,255,0.5); font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+
+  /* Skills — code-style labels */
+  .skills { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill {
+    font-family: 'Source Code Pro', ui-monospace, monospace;
+    font-size: 12px; font-weight: 500; line-height: 2.0;
+    color: var(--label);
+    background: #f6f9fc;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 12px;
+    transition: border-color 0.15s, color 0.15s;
   }
-  footer {
-    background: var(--dark);
-    color: #fff;
-    text-align: center;
-    padding: 30px 20px;
-    margin-top: 40px;
+  .skill:hover { border-color: var(--purple); color: var(--purple); }
+
+  /* Why me — two col */
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+  .why-item h4 {
+    font-size: 18px; font-weight: 400; color: var(--navy); margin-bottom: 8px;
   }
-  footer a { color: #8ab4f8; text-decoration: none; }
-  .contact { margin-top: 16px; }
+  .why-item p { font-size: 15px; font-weight: 300; color: var(--body); line-height: 1.4; }
+
+  /* Footer */
+  footer { background: var(--brand-dark); padding: 48px 0 40px; }
+  footer .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  footer p { color: rgba(255,255,255,0.7); font-weight: 300; font-size: 14px; }
+  footer .footer-link { color: #fff; text-decoration: none; font-weight: 400; font-size: 14px; }
+  footer .footer-link:hover { color: var(--purple-light); }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .cards, .why-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 36px; letter-spacing: -0.9px; }
+    .cards, .why-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .menu-btn { display: block; }
+    section { padding: 48px 0; }
+    .hero { padding: 64px 0 48px; }
+  }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>AI 教學與自動化流程整合</h1>
-  <p>Gemini / Agentic AI 指令教學・Google 生態系自動化・資料庫串接</p>
+<nav>
+  <div class="container">
+    <a class="logo" href="#">Ting<span>·</span>AI 自動化</a>
+    <div class="nav-links">
+      <a href="#about">關於</a>
+      <a href="#services">服務</a>
+      <a href="#flow">流程</a>
+      <a href="#why">為什麼選我</a>
+      <a class="nav-cta" href="#contact">聯絡我</a>
+    </div>
+    <button class="menu-btn" aria-label="menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <h1>把 AI 教學與<br>課程資訊管理一次到位</h1>
+    <p class="subtitle">
+      我長期使用 Gemini、hermes agent 等 AI 與 Agentic AI 工具，
+      實際串接過 Google 生態系自動化流程，協助你把 AI 真正導入日常工作。
+    </p>
+    <div class="hero-buttons">
+      <a class="btn-primary" href="#contact">開始合作</a>
+      <a class="btn-ghost" href="#services">了解服務</a>
+    </div>
+  </div>
 </header>
 
-<div class="container">
-
-  <div class="section-title">關於我</div>
-  <p>
-    長期使用 Gemini、hermes agent 等 AI 與 Agentic AI 工具，實際串接過多個
-    Google 生態系自動化流程（NotebookLM 學習流程、Google Sheets / Apps Script /
-    Google Calendar 自動化）。目前在大學實驗室協助建立 AI 病例管理系統，
-    對實務上的 AI 導入需求有完整經驗，能將複雜流程整理成好懂、好上手的教學。
-  </p>
-
-  <div class="skill-tags">
-    <span class="tag">Gemini</span>
-    <span class="tag">Agentic AI</span>
-    <span class="tag">提示詞工程</span>
-    <span class="tag">Google Sheets</span>
-    <span class="tag">Apps Script</span>
-    <span class="tag">Airtable</span>
-    <span class="tag">Softr</span>
-    <span class="tag">Google Calendar</span>
-    <span class="tag">NotebookLM</span>
-  </div>
-
-  <div class="section-title">服務項目</div>
-  <div class="card-grid">
-    <div class="card">
-      <h3>🎓 AI 指令教學</h3>
-      <ul>
-        <li>從模糊描述到精準指令</li>
-        <li>角色設定與條件拆解</li>
-        <li>實際案例手把手演練</li>
-        <li>指令模板與操作筆記</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>🔗 課程資訊自動化</h3>
-      <ul>
-        <li>試算表 → Airtable 自動同步</li>
-        <li>Airtable → Softr 報名網頁</li>
-        <li>試算表 → Calendar 場地借用</li>
-        <li>一次維護、全流程更新</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>🤖 Agentic AI 導入</h3>
-      <ul>
-        <li>自動化多步驟作業流程</li>
-        <li>AI 主動完成重複性工作</li>
-        <li>hermes agent 導入工作流</li>
-        <li>流程設計與教育訓練</li>
-      </ul>
+<section id="about">
+  <div class="container">
+    <div class="dark-label">About</div>
+    <h2 class="section-head">不是理論派，是動手做過的人</h2>
+    <p class="section-desc">
+      在 Google 生態系實作過 NotebookLM 學習流程、Sheets / Apps Script / Calendar
+      自動化，目前在大學實驗室協助建立 AI 病例管理系統。對「AI 導入實務」的理解，
+      來自每一次真實的串接與教學。
+    </p>
+    <div class="skills">
+      <span class="skill">Gemini</span>
+      <span class="skill">Agentic AI</span>
+      <span class="skill">Prompt Engineering</span>
+      <span class="skill">Google Sheets</span>
+      <span class="skill">Apps Script</span>
+      <span class="skill">Airtable</span>
+      <span class="skill">Softr</span>
+      <span class="skill">Google Calendar</span>
+      <span class="skill">NotebookLM</span>
+      <span class="skill">hermes agent</span>
     </div>
   </div>
+</section>
 
-  <div class="section-title">課程資訊自動化流程示意</div>
-  <div class="flow">
-    <span class="step">📊 Google 試算表</span>
-    <span class="arrow">→</span>
-    <span class="step">🗄️ Airtable 資料庫</span>
-    <span class="arrow">→</span>
-    <span class="step">🌐 Softr 報名網頁</span>
-    <br>
-    <span class="step">📊 Google 試算表</span>
-    <span class="arrow">→</span>
-    <span class="step">📅 Google Calendar 場地借用</span>
-  </div>
-
-  <div class="section-title">為什麼選擇與我合作？</div>
-  <div class="card-grid">
-    <div class="card">
-      <h3>✅ 實作導向</h3>
-      <p>不講空泛理論，直接用您的題材演練，確保課後能自己上手。</p>
-    </div>
-    <div class="card">
-      <h3>✅ 長期配合</h3>
-      <p>合作期間隨時可詢問，持續協助優化 AI 工具與課程流程。</p>
-    </div>
-    <div class="card">
-      <h3>✅ 彈性安排</h3>
-      <p>全程遠端進行，上課時間可配合您的安排與進度調整節奏。</p>
+<section id="services" class="alt">
+  <div class="container">
+    <div class="dark-label">Services</div>
+    <h2 class="section-head dark-head">三項服務，一次到位</h2>
+    <p class="section-desc dark-desc">每一項都可以單獨進行，也可以整合成一套完整的 AI 導入方案。</p>
+    <div class="cards">
+      <div class="card">
+        <span class="icon">✦</span>
+        <h3>AI 指令教學</h3>
+        <p>小班制、手把手。從模糊描述到精準指令，讓 AI 一次聽懂、生成理想作品。以你的實際題材演練，課後能自己上手。</p>
+      </div>
+      <div class="card">
+        <span class="icon">⇄</span>
+        <h3>課程資訊自動化</h3>
+        <p>試算表 → Airtable 同步、Airtable → Softr 報名頁面、試算表 → Calendar 場地借用。只需維護一次，全流程更新。</p>
+      </div>
+      <div class="card">
+        <span class="icon">⚙</span>
+        <h3>Agentic AI 導入</h3>
+        <p>協助導入 hermes agent 這類 Agentic AI 自動化工作流，讓 AI 主動完成多步驟作業，取代重複性人工流程。</p>
+      </div>
     </div>
   </div>
+</section>
 
-</div>
+<section id="flow">
+  <div class="container">
+    <div class="dark-label">Automation</div>
+    <h2 class="section-head">課程資訊自動化流程</h2>
+    <p class="section-desc">一套流程，把課程管理從「人工 key 資料」變成「自動更新」。</p>
+    <div class="flow-wrap">
+      <div class="flow">
+        <span class="step">📊 Google 試算表</span>
+        <span class="arrow">→</span>
+        <span class="step">🗄️ Airtable 資料庫</span>
+        <span class="arrow">→</span>
+        <span class="step">🌐 Softr 報名網頁</span>
+      </div>
+      <div class="flow">
+        <span class="step">📊 Google 試算表</span>
+        <span class="arrow">→</span>
+        <span class="step">📅 Google Calendar 場地借用</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-<footer>
-  <p>AI 教學・自動化整合・Agentic AI 導入</p>
-  <p class="contact">歡迎來訊討論您的需求，期待合作！</p>
+<section id="why" class="alt">
+  <div class="container">
+    <div class="dark-label">Why me</div>
+    <h2 class="section-head dark-head">為什麼選擇與我合作</h2>
+    <div class="why-grid">
+      <div class="why-item">
+        <h4 style="color:#fff">實作導向</h4>
+        <p style="color:rgba(255,255,255,0.7)">不講空泛理論，直接用你的題材演練，確保課後能自己上手。</p>
+      </div>
+      <div class="why-item">
+        <h4 style="color:#fff">長期配合</h4>
+        <p style="color:rgba(255,255,255,0.7)">合作期間隨時可詢問，持續協助優化 AI 工具與課程流程。</p>
+      </div>
+      <div class="why-item">
+        <h4 style="color:#fff">彈性安排</h4>
+        <p style="color:rgba(255,255,255,0.7)">全程遠端進行，上課時間可配合你的安排與進度調整節奏。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <p>AI 教學・自動化整合・Agentic AI 導入</p>
+    <a class="footer-link" href="#">歡迎來訊討論你的需求，期待合作</a>
+  </div>
 </footer>
 
 </body>
